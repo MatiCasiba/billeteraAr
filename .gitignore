@@ -1,0 +1,29 @@
+# archivos compilados de Java
+*.class
+
+# directorio de salida por defecto 
+bin/
+
+# archivos y carpetas de configuración 
+.settings/
+.project
+.classpath
+.metadata/
+.recommenders/
+.externalToolBuilders/
+*.launch
+
+# logs de error de la máquina virtual de Java
+hs_err_pid*
+replay_pid*
+
+# paquetes y archivos comprimidos
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# archivos del sistema operativo 
+Thumbs.db
+.DS_Store
