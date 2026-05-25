@@ -11,7 +11,7 @@ public abstract class Cuenta {
 	private double saldoInvertido;
 	private List<Actividad> actividades;
 	
-	public Cuenta(String cvu, String alias, double saldoInicial, double saldo) {
+	public Cuenta(String cvu, String alias, double saldo) {
 		this.cvu = cvu;
 		this.alias = alias;
 		this.saldo = saldo;
