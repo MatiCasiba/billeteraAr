@@ -8,12 +8,12 @@ public class InversionVinculadaDivisa extends Inversion{
 	private double montoDivisas; // equivalente en divisa al constituirse
 	
 	//constructor
-	public InversionVinculadaDivisa(int id, LocalDate fechaConstitucion, int plazo, double montoPesos, String divisa, double tasaSobreDivisisa, Cuenta cuenta, String dniUsuario, double tasaSobreDivisa) {
-		super(id, fechaConstitucion, plazo, montoPesos, cuenta, dniUsuario);
-		this.divisa = divisa;
-		this.tasaSobreDivisa = tasaSobreDivisa;
-		// convertimos a divisas al momento de constitución usando la cotizacion actual
-		this.montoDivisas = montoPesos / Utilitarios.consultarCotizacion(divisa);
+	public InversionVinculadaDivisa(int id, LocalDate fechaConstitucion, int plazo, double montoPesos, String divisa, double tasaSobreDivisa, Cuenta cuenta, String dniUsuario) {
+	    super(id, fechaConstitucion, plazo, montoPesos, cuenta, dniUsuario);
+	    this.divisa = divisa;
+	    this.tasaSobreDivisa = tasaSobreDivisa;
+	    // convertimos a divisas al momento de constitución usando la cotizacion actual
+	    this.montoDivisas = montoPesos / Utilitarios.consultarCotizacion(divisa);
 	}
 	
 	//getters
@@ -30,9 +30,9 @@ public class InversionVinculadaDivisa extends Inversion{
 	@Override
 	public double calcularRentabilidad() {
 		double cotizacionActual = Utilitarios.consultarCotizacion(divisa);
-		double interesesEnDivisa = montoDivisas * (tasaSobreDivisa/356.0) * diasTranscurridos();
+		double interesesEnDivisa = montoDivisas * (tasaSobreDivisa/365.0) * diasTranscurridos();
 		double totalEnPesos = (montoDivisas + interesesEnDivisa) * cotizacionActual;
-		return totalEnPesos - getMontoDivisas(); // la gananccia neta respecto al monto original en pesos
+		return totalEnPesos - getMonto(); // la gananccia neta respecto al monto original en pesos
 	}
 	
 	@Override
