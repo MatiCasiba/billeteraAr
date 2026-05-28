@@ -3,6 +3,7 @@ package test;
 import org.junit.Before;
 import org.junit.Test;
 
+import entidades.Billetera;
 import entidades.IBilletera;
 import entidades.Utilitarios;
 
