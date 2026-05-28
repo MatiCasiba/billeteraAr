@@ -91,13 +91,19 @@ public abstract class Cuenta {
 	 */
 	public void invertir(Inversion inversion) {
 		if(!puedeInvertir(inversion)) {
-			throw new IllegalArgumentException("Esta cuenta no puede realizar este tipo de inversión");
-		}
-		extraer(inversion.getMonto());
-		saldoInvertido += inversion.getMonto();
+	        throw new IllegalArgumentException("Esta cuenta no puede realizar este tipo de inversión");
+	    }
+	   
+	    if(inversion.getMonto() > saldo) {
+	        throw new IllegalStateException("Saldo disponible insuficiente para invertir.");
+	    }
+	    
+	    // Movemos la plata de saldo a saldoInvertido directamente
+	    saldo -= inversion.getMonto();
+	    saldoInvertido += inversion.getMonto();
 	}
 	
-	public void liquiedarInversion(Inversion inversion) {
+	public void liquidarInversion(Inversion inversion) {
 		double resultado = calcularResultadoInversion(inversion);
 		saldoInvertido -= inversion.getMonto();
 		saldo += inversion.getMonto() + resultado;
@@ -108,7 +114,7 @@ public abstract class Cuenta {
 	
 	// calcula el resultado de una inversión considerando el tipo de cuenta
 	public double calcularResultadoInversion(Inversion inversion) {
-		return inversion.calccularResultado();
+		return inversion.calcularResultado();
 	}
 	
 	// HISTORIAL DE ACTIVIDADES
