@@ -29,7 +29,7 @@ public class CuentaPremium extends Cuenta{
 	// este método aplica comisión reducida: descuenta un 10% de la rentabilidad
 	@Override
 	public double calcularResultadoInversion(Inversion inversion) {
-		double resultado = inversion.calccularResultado();
+		double resultado = inversion.calcularResultado();
 		return resultado * 0.90; // 10% de descuento en comisiones
 	}
 	

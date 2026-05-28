@@ -37,6 +37,6 @@ public class FondoLiquidezEmpresarial extends Inversion {
 	
 	@Override
 	public String tipoInversion() {
-		return "Fondo de Lizquiez Empresarial";
+		return "Fondo de Liquidez Empresarial";
 	}
 }

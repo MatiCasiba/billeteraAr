@@ -60,7 +60,7 @@ public abstract  class Inversion extends Actividad {
 	 - si fue precancelada -> mitad de la rentabilidad generada
 	 - si vencio noramalmente -> rentabilidad completa
 	 */
-	public double calccularResultado() {
+	public double calcularResultado() {
 		double rentabilidad = calcularRentabilidad();
 		return precancelada ? rentabilidad / 2.0 : rentabilidad;
 	}
